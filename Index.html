@@ -3,53 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gemini Stream | Streaming Moderne</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <title>Dodoflix | Streaming</title>
+    
+    <style>
+        :root { --primary: #e50914; --bg: #141414; --txt: #ffffff; }
+        body { margin: 0; font-family: sans-serif; background-color: var(--bg); color: var(--txt); }
+        
+        .navbar { display: flex; justify-content: space-between; padding: 15px 5%; background: #000; align-items: center; }
+        .logo { color: var(--primary); font-weight: bold; font-size: 1.5rem; }
+        
+        .hero { 
+            height: 250px; 
+            background: linear-gradient(rgba(0,0,0,0.5), #141414), url('https://picsum.photos/800/400');
+            background-size: cover;
+            display: flex; flex-direction: column; justify-content: center; padding: 20px;
+        }
+
+        .btn { background: white; border: none; padding: 8px 15px; font-weight: bold; border-radius: 4px; margin-top: 10px; }
+
+        .content { padding: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .card { background: #333; border-radius: 5px; overflow: hidden; height: 150px; position: relative; }
+        .card img { width: 100%; height: 100%; object-fit: cover; }
+        .card-title { position: absolute; bottom: 0; width: 100%; background: rgba(0,0,0,0.7); font-size: 0.7rem; padding: 5px; text-align: center; }
+    </style>
 </head>
 <body>
 
     <nav class="navbar">
-        <div class="logo">GEMINI<span>FLIX</span></div>
-        <ul class="nav-links">
-            <li><a href="#" class="active">Accueil</a></li>
-            <li><a href="#">Séries</a></li>
-            <li><a href="#">Films</a></li>
-            <li><a href="#">Ma Liste</a></li>
-        </ul>
-        <div class="search-bar">
-            <input type="text" placeholder="Rechercher...">
-        </div>
+        <div class="logo">DODOFLIX</div>
+        <div style="font-size: 0.8rem;">Menu ☰</div>
     </nav>
 
     <header class="hero">
-        <div class="hero-content">
-            <span class="badge">Nouveauté</span>
-            <h1>Interstellar : Voyage temporel</h1>
-            <p>Un groupe d'explorateurs utilise un trou de ver pour surpasser les limites humaines et conquérir les distances astronomiques.</p>
-            <div class="hero-btns">
-                <button class="btn-play">Lecture</button>
-                <button class="btn-info">Plus d'infos</button>
-            </div>
-        </div>
+        <h1>L'Odyssée de Dodo</h1>
+        <button class="btn">▶ Lecture</button>
     </header>
 
-    <main class="container">
-        <section class="category">
-            <h2>Populaire sur Gemini</h2>
-            <div class="movie-grid">
-                <div class="movie-card">
-                    <img src="https://via.placeholder.com/200x300" alt="Film 1">
-                    <div class="overlay"><span>Lecture</span></div>
-                </div>
-                <div class="movie-card"><img src="https://via.placeholder.com/200x300" alt="Film 2"></div>
-                <div class="movie-card"><img src="https://via.placeholder.com/200x300" alt="Film 3"></div>
-                <div class="movie-card"><img src="https://via.placeholder.com/200x300" alt="Film 4"></div>
-                <div class="movie-card"><img src="https://via.placeholder.com/200x300" alt="Film 5"></div>
+    <main class="content">
+        <h3>Tendances</h3>
+        <div class="grid" id="movieGrid">
             </div>
-        </section>
     </main>
 
+    <script>
+        const movies = [
+            { t: "Inception", img: "https://picsum.photos/200/300?1" },
+            { t: "Matrix", img: "https://picsum.photos/200/300?2" },
+            { t: "Interstellar", img: "https://picsum.photos/200/300?3" },
+            { t: "Dune", img: "https://picsum.photos/200/300?4" }
+        ];
+
+        const grid = document.getElementById('movieGrid');
+        movies.forEach(m => {
+            grid.innerHTML += `
+                <div class="card">
+                    <img src="${m.img}">
+                    <div class="card-title">${m.t}</div>
+                </div>
+            `;
+        });
+    </script>
 </body>
 </html>
+
+
 
